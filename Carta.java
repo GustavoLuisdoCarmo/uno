@@ -21,6 +21,10 @@ public String mostrar(){
 
 }
 
+public void aplicarEfeito(Jogo jogo){
+    
+}
+
 
 
 

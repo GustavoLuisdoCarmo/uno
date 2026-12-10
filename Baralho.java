@@ -28,6 +28,27 @@ public class Baralho{
         }
     }
 
+    //Cria carta do tipo certo e coloca na proxima posição livre    
+    public void adicionar(String cor , String valor){
+        Carta nova;
+        if(valor.equals("Bloqueio")){
+            nova = new CartaBloqueio(cor);
+        } else if(valor.equals("Inverter")){
+            nova = new CartaInverter(cor);
+        } else if(valor.equals("+2")){
+            nova = new CartaMaisDois(cor);
+        } else if(valor.equals("Coringa")){
+            nova = new CartaCoringa();
+        } else if(valor.equals("Coringa +4")){
+            nova = new CartaMaisQuatro();
+        } else{
+            nova = new Carta(cor,valor);
+        }
+
+        cartas[quantidade] = new Carta(cor,valor);
+        quantidade++;
+    }
+
     //Função de Comprar as Cartas
     public Carta comprar(){
         if(quantidade == 0){
@@ -52,10 +73,12 @@ public class Baralho{
         }
     }
 
-
-    public void adicionar(String cor , String valor){
-        cartas[quantidade] = new Carta(cor,valor);
-        quantidade++;
+    //Devolve ao baralho uma carta que ja existe sem criar outra
+    public void receberCarta(Carta carta){
+        if(quantidade < cartas.length){
+            cartas[quantidade] = carta;
+            quantidade++;
+        }
     }
 
     public int getQuantidade(){
