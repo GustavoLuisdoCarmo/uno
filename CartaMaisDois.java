@@ -1,4 +1,4 @@
-public class CartaMaisDois {
+public class CartaMaisDois extends Carta  {
     public CartaMaisDois(String cor){
         super(cor, "+2");
     }

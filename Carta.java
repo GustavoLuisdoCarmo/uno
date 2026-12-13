@@ -19,12 +19,12 @@ public String mostrar(){
     return cor + " " + valor;
 }   
 
-}
+
 
 public void aplicarEfeito(Jogo jogo){
     
 }
-
+}
 
 
 
