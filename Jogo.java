@@ -250,7 +250,7 @@ public class Jogo {
             return;
         }
         if (!podeJogar(jogador, carta)) {
-            mensagem = "Jogada inválida! Escolha outra carta ou compre do baralho.";
+            mensagem = "Jogada inválida!!!!!!!!!!!! Escolha outra carta ou compre do baralho.";
             return;
         }
 
