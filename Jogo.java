@@ -1,15 +1,31 @@
+/*
+ * Jogo: as regras e o estado da partida. Não desenha nada; quem desenha é a Tela.
+ *
+ * Caminho de uma jogada:
+ * jogar -> realizarJogada -> aplicarEfeito da carta -> finalizarJogada -> passarVez.
+ * Depois a Tela chama executarNPCs e redesenha.
+ */
 public class Jogo {
+    // baralho: monte de compra. pilhaJogo: cartas já jogadas.
     private Baralho baralho;
     private Pilha pilhaJogo;
     private Jogador[] jogadores;
+    // jogadorAtual: índice de 0 a 3.
     private int jogadorAtual;
+    // sentido: +1 ou -1 (Inverter troca o sinal).
     private int sentido;
+    // corAtual: cor que está valendo (pode ser a escolhida num coringa).
     private String corAtual;
+    // passos: 1 normalmente, 2 quando o próximo foi bloqueado.
     private int passos;
+    // aguardandoCor: o jogo está parado esperando o humano escolher a cor.
     private boolean aguardandoCor;
+    // encerrado: alguém já venceu.
     private boolean encerrado;
+    // mensagem: texto que a Tela mostra.
     private String mensagem;
 
+    // Prepara a partida: embaralha, dá 7 cartas a cada um e vira a primeira.
     public Jogo() {
         baralho = new Baralho();
         pilhaJogo = new Pilha();
@@ -62,6 +78,7 @@ public class Jogo {
 
     // ===== getters =====
 
+    // A Tela lê o estado por estes métodos, sem alterar os atributos.
     public Jogador getJogador(int indice) {
         return jogadores[indice];
     }
@@ -140,11 +157,14 @@ public class Jogo {
 
     // Índice do próximo jogador no sentido atual, sem alterar jogadorAtual
     public int proximoJogador() {
+        // somar o tamanho evita índice negativo quando o sentido é -1;
+        // o % faz a roda voltar ao começo
         return (jogadorAtual + sentido + jogadores.length) % jogadores.length;
     }
 
     // Avança a vez conforme o sentido e os passos, e volta passos para 1
     public void passarVez() {
+        // o resto em Java pode ser negativo, por isso: %, soma 4 e % de novo
         jogadorAtual = ((jogadorAtual + sentido * passos) % jogadores.length
                 + jogadores.length) % jogadores.length;
         passos = 1;
@@ -199,6 +219,7 @@ public class Jogo {
 
     // ===== ações do humano (chamadas pela Tela) =====
 
+    // Clique no monte. Ignorado se o jogo acabou ou falta escolher a cor.
     public void comprar() {
         if (encerrado || aguardandoCor) {
             return;
@@ -210,6 +231,7 @@ public class Jogo {
         comprarDaVez();
     }
 
+    // Clique numa carta da mão. indice é a posição dela na mão.
     public void jogar(int indice) {
         if (encerrado || aguardandoCor) {
             return;

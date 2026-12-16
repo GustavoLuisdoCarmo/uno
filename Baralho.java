@@ -1,10 +1,15 @@
 import java.util.Random;
 
+/*
+ * Baralho: o monte de compra.
+ */
 public class Baralho {
     private Carta[] cartas;
     private int quantidade;
 
-    // Construtor do Baralho
+    // Monta as 108 cartas: em cada uma das 4 cores há um "0", dois de cada
+    // de "1" a "9" e dois de cada especial (25 por cor, 100 no total),
+    // mais 4 Coringas e 4 Coringas +4.
     public Baralho() {
         cartas = new Carta[108];
         quantidade = 0;
@@ -13,6 +18,7 @@ public class Baralho {
         String[] simbolos = {"Bloqueio", "Inverter", "+2"};
 
         for (String cor : cores) {
+            // o zero aparece uma vez só por cor
             adicionar(cor, "0");
             for (int i = 1; i <= 9; i++) {
                 adicionar(cor, "" + i);
@@ -30,7 +36,8 @@ public class Baralho {
         }
     }
 
-    // Cria carta do tipo certo e coloca na proxima posicao livre
+    // É uma "fábrica": escolhe a subclasse pelo valor, e o resto do jogo
+    // trata todas como Carta.
     public void adicionar(String cor, String valor) {
         if (quantidade >= cartas.length) {
             return;
@@ -55,7 +62,7 @@ public class Baralho {
         quantidade++;
     }
 
-    // Funcao de Comprar as Cartas
+    // Tira a carta do fim do vetor (o topo do monte); null se acabou.
     public Carta comprar() {
         if (quantidade == 0) {
             return null;
@@ -66,7 +73,9 @@ public class Baralho {
         return c;
     }
 
-    // Funcao de Embaralhar usando Fisher-Yates
+    // Percorre do fim para o começo, trocando cada posição i por uma
+    // posição sorteada entre 0 e i. Toda ordem tem a mesma chance.
+    // Algoritmo de Fisher-Yates.
     public void embaralhar() {
         Random sorteio = new Random();
 
@@ -79,7 +88,8 @@ public class Baralho {
         }
     }
 
-    // Devolve ao baralho uma carta que ja existe sem criar outra
+    // Devolve ao monte uma carta que já existe, sem criar outra.
+    // Usado na carta inicial e na reposição do monte.
     public void receberCarta(Carta carta) {
         if (carta != null && quantidade < cartas.length) {
             cartas[quantidade] = carta;
@@ -87,6 +97,7 @@ public class Baralho {
         }
     }
 
+    // Quantas cartas restam no monte.
     public int getQuantidade() {
         return this.quantidade;
     }

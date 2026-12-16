@@ -1,7 +1,12 @@
 import javax.swing.*;
 import java.awt.*;
 
+/*
+ * Tela: a interface gráfica (Swing). Mostra o estado do Jogo e repassa os cliques.
+ * Não decide nenhuma regra.
+ */
 public class Tela {
+    // jogo guarda as regras; os outros atributos são componentes da janela.
     private Jogo jogo;
     private JFrame janela;
     private JPanel painelCentro;
@@ -17,6 +22,7 @@ public class Tela {
     private JPanel painelCores;
     private JButton[] botoesCores;
 
+    // Monta a janela uma única vez. Depois só atualizarTela() muda o conteúdo.
     public Tela() {
         // faz as cores dos botões aparecerem no Windows
         try {
@@ -35,6 +41,7 @@ public class Tela {
         // baralho (clicar compra uma carta) e topo da pilha
         botaoBaralho = new JButton();
         botaoBaralho.setPreferredSize(new Dimension(140, 200));
+        // lambda: código executado quando o botão é clicado
         botaoBaralho.addActionListener(e -> {
             jogo.comprar();
             jogo.executarNPCs();
@@ -61,6 +68,7 @@ public class Tela {
         painelCores = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
         botoesCores = new JButton[4];
         for (int i = 0; i < 4; i++) {
+            // cada botão guarda a sua própria cor para usar no clique
             String cor = nomesCores[i];
             JButton botao = new JButton(cor);
             botao.setBackground(corDaCarta(cor));
@@ -75,6 +83,7 @@ public class Tela {
             painelCores.add(botao);
         }
 
+        // área do meio: estado, mensagem e botões de cor, um embaixo do outro
         JPanel painelInfo = new JPanel(new GridLayout(3, 1));
         painelInfo.setPreferredSize(new Dimension(900, 150));
         painelInfo.add(textoEstado);
@@ -99,9 +108,12 @@ public class Tela {
         painelOeste = new JPanel();   // NPC 3
         painelOeste.add(textosNPC[2]);
 
+        // 8 cartas por linha; 0 significa quantas linhas forem necessárias
         // mão do humano
         painelMao = new JPanel(new GridLayout(0, 8, 5, 5));
 
+        // BorderLayout: jogador embaixo, NPC 1 à direita, NPC 2 em cima e
+        // NPC 3 à esquerda, formando a mesa
         janela.add(painelCentro, BorderLayout.CENTER);
         janela.add(painelMao, BorderLayout.SOUTH);
         janela.add(painelNorte, BorderLayout.NORTH);
@@ -119,6 +131,7 @@ public class Tela {
                 && jogo.getJogadorAtual() == 0;
     }
 
+    // Lê o estado do Jogo e redesenha tudo. É chamada depois de cada clique.
     public void atualizarTela() {
         boolean vezHumana = humanoPodeAgir();
         String corAtual = jogo.getCorAtual();
@@ -142,6 +155,7 @@ public class Tela {
             Jogador npc = jogo.getJogador(i + 1);
             textosNPC[i].setText("<html><center>" + npc.getNome() + "<br>"
                     + npc.getQuantidadeMao() + " cartas</center></html>");
+            // destaca em amarelo o NPC da vez
             boolean naVez = !jogo.isEncerrado() && jogo.getJogadorAtual() == i + 1;
             textosNPC[i].setBackground(naVez ? new Color(255, 235, 130) : new Color(225, 225, 225));
         }
@@ -174,6 +188,8 @@ public class Tela {
         painelMao.repaint();
     }
 
+    // Cria o botão de uma carta da mão. O índice fica guardado no lambda e
+    // é ele que vai para jogo.jogar().
     public void adicionarBotaoCarta(int indice) {
         Carta carta = jogo.getCartaMao(indice);
 
@@ -193,6 +209,7 @@ public class Tela {
         painelMao.add(botao);
     }
 
+    // Converte o nome da cor em cor do Swing.
     private Color corDaCarta(String cor) {
         if (cor.equals("Vermelho")) return new Color(200, 30, 30);
         if (cor.equals("Amarelo"))  return new Color(240, 200, 0);
@@ -201,6 +218,7 @@ public class Tela {
         return Color.DARK_GRAY;     // "Sem cor"
     }
 
+    // Texto preto no amarelo e branco nas outras, para dar contraste.
     private Color corDoTexto(String cor) {
         if (cor.equals("Amarelo")) return Color.BLACK;
         return Color.WHITE;
